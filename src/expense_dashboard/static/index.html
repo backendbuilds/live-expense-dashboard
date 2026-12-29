@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expenses · live</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Expenses<span class="cursor">_</span></div>
+  <span id="live" class="live connecting" role="status"><i></i><b>connecting</b></span>
+  <div class="spacer"></div>
+  <label class="month">Month
+    <select id="month" aria-label="Month"></select>
+  </label>
+  <span id="updated" class="dim"></span>
+</header>
+
+<div id="problem" class="problem" hidden></div>
+
+<main>
+  <section class="card hero">
+    <div class="label" id="hero-label">Spent this month</div>
+    <div class="hero-value" id="hero-value">–</div>
+    <div class="delta" id="delta"></div>
+  </section>
+
+  <section class="tiles">
+    <div class="card tile"><div class="label">Today</div><div class="value" id="t-today">–</div></div>
+    <div class="card tile"><div class="label">Last 7 days</div><div class="value" id="t-week">–</div></div>
+    <div class="card tile"><div class="label">Expenses this month</div><div class="value" id="t-count">–</div></div>
+    <div class="card tile"><div class="label">Biggest expense</div><div class="value" id="t-big">–</div><div class="sub" id="t-big-sub"></div></div>
+  </section>
+
+  <section class="card line-card">
+    <div class="card-head">
+      <h2 id="line-title">Spending through the month</h2>
+      <div class="legend" id="line-legend"></div>
+      <div class="spacer"></div>
+      <div class="tabs" role="tablist" aria-label="Time range">
+        <button role="tab" id="tab-month" aria-selected="true">Month</button>
+        <button role="tab" id="tab-year" aria-selected="false">Year</button>
+      </div>
+    </div>
+    <div id="month-view">
+      <div class="chart" id="line-chart"></div>
+      <details><summary>Show as table</summary><div id="line-table"></div></details>
+    </div>
+    <div id="year-view" hidden>
+      <div class="year-stats" id="year-stats"></div>
+      <div class="chart" id="year-chart"></div>
+      <details><summary>Show as table</summary><div id="year-table"></div></details>
+    </div>
+  </section>
+
+  <section class="card cat-card">
+    <div class="card-head"><h2 id="cat-title">By category</h2></div>
+    <div class="chart" id="cat-chart"></div>
+    <details><summary>Show as table</summary><div id="cat-table"></div></details>
+  </section>
+
+  <section class="card feed-card">
+    <div class="card-head"><h2>Latest expenses</h2><span class="dim small">newest first, updates live</span></div>
+    <table class="feed"><tbody id="feed"></tbody></table>
+  </section>
+</main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
